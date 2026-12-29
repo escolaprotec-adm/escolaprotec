@@ -92,4 +92,18 @@ const tc=document.getElementById('technicalCatalog');
 technical.forEach(name=>{const item=document.createElement('div');item.className='technical-item';const b=document.createElement('strong');b.textContent=name;const s=document.createElement('small');s.textContent='Disponibilidade e autorização: consultar a secretaria';item.append(b,s);tc.appendChild(item)});
 document.getElementById('ano').textContent=new Date().getFullYear();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://kxzgywmrhqkknsjoewr.supabase.co';
+
+  const SUPABASE_ANON_KEY = 'sb_publishable_Tc1q_PtVXAjIgba4U-Me4Q_5r5D0l04';
+
+  window.protecSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  console.log('PROTEC conectada ao Supabase!');
+</script>
+
 </body></html>
