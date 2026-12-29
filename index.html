@@ -11,7 +11,19 @@
 section{padding:62px 22px}.white{background:white}.head{max-width:780px;margin-bottom:28px}.head h2{color:var(--navy);font-size:32px;margin:0 0 8px}.head p,.card p,.course p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.course,.card{background:white;border:1px solid #e3eaf2;border-radius:14px;padding:24px}.course h3,.card h3{color:var(--navy);margin:8px 0}.count{color:var(--blue);font-size:13px;font-weight:bold}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pill{background:#edf4fb;color:#174e7f;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:bold}.note{background:#fff8df;border-left:4px solid var(--gold);padding:14px;border-radius:7px;color:#594a20;font-size:13px;margin-top:18px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.icon{font-size:24px;background:#eaf3fb;border-radius:10px;padding:10px;display:inline-block}.partner{background:#eaf1f8}.partnerbox{background:var(--navy);color:white;border-radius:16px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.partnerbox h2{color:white;margin:8px 0}.partnerbox p{color:#dbe8f6;max-width:720px}footer{background:#0b203b;color:#dce8f7;padding:35px 22px}.foot{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot p{font-size:13px;color:#b7c8dc}.wa{position:fixed;right:18px;bottom:18px;background:#168b55;color:white;padding:13px 17px;border-radius:30px;font-weight:bold;box-shadow:0 6px 20px #0003}
 .catalog-tools{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.catalog-tools input,.catalog-tools select{padding:13px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white;min-width:220px;flex:1}.category{margin:28px 0}.category h3{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px}.course-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fic-item{background:white;border:1px solid #e3eaf2;border-radius:10px;padding:15px}.fic-item strong{display:block;color:var(--navy)}.fic-item small{display:block;color:var(--muted);margin:5px 0 10px}.fic-item a{color:var(--blue);font-weight:bold;font-size:13px}.technical-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.technical-item{background:white;border:1px solid #e3eaf2;border-radius:10px;padding:15px}.technical-item strong{color:var(--navy);display:block}.technical-item small{color:var(--muted)}
 @media(max-width:750px){.heroGrid,.grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.partnerbox{align-items:flex-start;flex-direction:column}.technical-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.cards,.course-list,.technical-list{grid-template-columns:1fr}nav{gap:10px}}
-</style></head>
+
+/* Área do Aluno */
+.portal-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.portal-form{display:grid;gap:8px;margin-top:14px}
+.portal-form label{font-weight:bold;color:var(--navy);font-size:14px}
+.portal-form input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;margin-bottom:7px}
+.portal-form button{margin-top:8px;cursor:pointer;border:0}
+.portal-link{background:none;border:0;color:var(--blue);font-weight:bold;text-align:left;padding:8px 0;cursor:pointer}
+#painelAluno{margin-top:18px}
+#listaCursosAluno .fic-item{margin:10px 0}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body>
 <div class="top">ESCOLA PROTEC · Educação profissional e formação técnica</div>
 <header><div class="nav"><a class="brand" href="#inicio"><img class="brand-logo" src="logo.webp" alt="Escola PROTEC — Cursos Técnicos Profissionalizantes"></a>
@@ -32,7 +44,43 @@ section{padding:62px 22px}.white{background:white}.head{max-width:780px;margin-b
 
 <section id="servicos"><div class="wrap"><div class="head"><h2>Serviços e atendimento</h2><p>Acesse os canais da PROTEC de acordo com sua necessidade.</p></div><div class="cards">
 <article class="card" id="autenticidade"><span class="icon">✓</span><h3>Autenticidade de Diplomas e Certificados</h3><p>Consulte os documentos e registros da Escola PROTEC por estado:</p><div class="actions"><a class="btn" href="https://docs.google.com/spreadsheets/d/1hXCZLC0o_qvQFTLInleGDoFlZeS-dc0g/edit?gid=181334289#gid=181334289" target="_blank" rel="noopener">Documentos BA ↗</a><a class="btn" href="https://docs.google.com/spreadsheets/d/17SvSmTHQgcAKr-PakB70yONn_yRBIKnD/edit?gid=1374000043#gid=1374000043" target="_blank" rel="noopener">Documentos MA ↗</a></div><div class="note">O acesso às planilhas depende das permissões configuradas no Google Drive. Para proteger os dados dos alunos, mantenha o compartilhamento restrito às pessoas autorizadas.</div></article>
-<article class="card" id="aluno"><span class="icon">🎓</span><h3>Área do Aluno</h3><p>Canal para acesso aos cursos EAD, consulta de diplomas e certificados e acompanhamento da situação de solicitações.</p><a href="https://wa.me/5571987865527?text=Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20a%20%C3%81rea%20do%20Aluno">Orientações de acesso →</a></article></div></div></section>
+<article class="card" id="aluno">
+<span class="icon">🎓</span>
+<h3>Área do Aluno</h3>
+<p>Entre na sua conta ou faça seu cadastro para acompanhar sua formação na Escola PROTEC.</p>
+<div class="portal-tabs">
+  <button type="button" class="btn" id="tabLogin">Já sou aluno</button>
+  <button type="button" class="btn gold" id="tabCadastro">Primeiro acesso / Cadastro</button>
+</div>
+<form id="loginForm" class="portal-form">
+  <label for="loginEmail">E-mail</label>
+  <input id="loginEmail" type="email" autocomplete="email" required>
+  <label for="loginSenha">Senha</label>
+  <input id="loginSenha" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Entrar</button>
+  <button class="portal-link" type="button" id="recuperarSenha">Esqueci minha senha</button>
+</form>
+<form id="cadastroForm" class="portal-form" hidden>
+  <label for="cadNome">Nome completo</label>
+  <input id="cadNome" type="text" autocomplete="name" required>
+  <label for="cadCpf">CPF (somente números)</label>
+  <input id="cadCpf" type="text" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="11 dígitos" required>
+  <label for="cadEmail">E-mail</label>
+  <input id="cadEmail" type="email" autocomplete="email" required>
+  <label for="cadWhatsapp">WhatsApp com DDD</label>
+  <input id="cadWhatsapp" type="tel" autocomplete="tel" required>
+  <label for="cadSenha">Crie uma senha (mínimo 8 caracteres)</label>
+  <input id="cadSenha" type="password" minlength="8" autocomplete="new-password" required>
+  <button class="btn" type="submit">Criar meu acesso</button>
+</form>
+<div id="portalMensagem" class="note" role="status" aria-live="polite">Se você já possui cadastro, entre com seu e-mail e senha.</div>
+<div id="painelAluno" hidden>
+  <h3>Bem-vindo(a) à sua Área do Aluno</h3>
+  <p id="alunoIdentificacao"></p>
+  <div id="listaCursosAluno"></div>
+  <button class="btn" type="button" id="sairAluno">Sair da conta</button>
+</div>
+</article></div></div></section>
 <section class="partner" id="parceiros"><div class="wrap"><div class="partnerbox"><div><div class="eyebrow">Canal exclusivo</div><h2>Área dos Parceiros Comerciais</h2><p>Espaço destinado ao relacionamento pedagógico e documental com parceiros: encaminhamento de alunos, envio protegido de documentos para análise de Avaliação por Competência e acompanhamento de solicitações.</p></div><a class="btn gold" href="https://wa.me/5571987865527?text=Sou%20parceiro%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20o%20portal">Informações para parceiros</a></div><div class="note">O portal de parceiros com login, envio de arquivos e acompanhamento individual será ativado após a configuração do banco de dados e das permissões de acesso. Não envie documentos pessoais por este botão.</div></div></section>
 <section id="contato" class="white"><div class="wrap"><div class="head"><h2>Fale com a Escola PROTEC</h2><p>Nossa secretaria está disponível para orientar você sobre cursos, modalidades, matrículas e documentação.</p></div><div class="cards"><article class="card"><span class="icon">☎</span><h3>WhatsApp da secretaria</h3><p>(71) 9 8786-5527</p><a class="btn" href="https://wa.me/5571987865527">Conversar pelo WhatsApp</a></article><article class="card"><span class="icon">📚</span><h3>Informações institucionais</h3><p>Consulte a oferta atual, requisitos e documentação necessária.</p><a href="https://wa.me/5571987865527">Falar com a PROTEC →</a></article></div></div></section>
 </main><footer><div class="foot"><div><strong>ESCOLA PROTEC</strong><p>Formação profissional e educação técnica.</p></div><div><strong>Atendimento</strong><p>WhatsApp: (71) 9 8786-5527</p><p>© <span id="ano"></span> Escola PROTEC. Todos os direitos reservados.</p></div></div></footer>
@@ -92,18 +140,113 @@ const tc=document.getElementById('technicalCatalog');
 technical.forEach(name=>{const item=document.createElement('div');item.className='technical-item';const b=document.createElement('strong');b.textContent=name;const s=document.createElement('small');s.textContent='Disponibilidade e autorização: consultar a secretaria';item.append(b,s);tc.appendChild(item)});
 document.getElementById('ano').textContent=new Date().getFullYear();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-  const SUPABASE_URL = 'https://kxzgywmrhqkknsjoewr.supabase.co';
+const PROTEC_SUPABASE_URL = 'https://kxzgywmrhqkknsjoewr.supabase.co';
+const PROTEC_SUPABASE_KEY = 'sb_publishable_Tc1q_PtVXAjIgba4U-Me4Q_5r5D0l04';
+const protecSupabase = window.supabase.createClient(PROTEC_SUPABASE_URL, PROTEC_SUPABASE_KEY);
 
-  const SUPABASE_ANON_KEY = 'sb_publishable_Tc1q_PtVXAjIgba4U-Me4Q_5r5D0l04';
+const loginForm = document.getElementById('loginForm');
+const cadastroForm = document.getElementById('cadastroForm');
+const portalMensagem = document.getElementById('portalMensagem');
+const painelAluno = document.getElementById('painelAluno');
+const listaCursosAluno = document.getElementById('listaCursosAluno');
 
-  window.protecSupabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+function mensagemPortal(texto, erro=false){
+  portalMensagem.textContent = texto;
+  portalMensagem.style.background = erro ? '#fff0f0' : '#fff8df';
+}
+function mostrarLogin(){
+  loginForm.hidden = false; cadastroForm.hidden = true; painelAluno.hidden = true;
+  portalMensagem.hidden = false;
+}
+function mostrarCadastro(){
+  loginForm.hidden = true; cadastroForm.hidden = false; painelAluno.hidden = true;
+  portalMensagem.hidden = false;
+}
+document.getElementById('tabLogin').addEventListener('click', mostrarLogin);
+document.getElementById('tabCadastro').addEventListener('click', mostrarCadastro);
 
-  console.log('PROTEC conectada ao Supabase!');
+cadastroForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nome = document.getElementById('cadNome').value.trim();
+  const cpf = document.getElementById('cadCpf').value.replace(/\D/g,'');
+  const email = document.getElementById('cadEmail').value.trim();
+  const whatsapp = document.getElementById('cadWhatsapp').value.trim();
+  const senha = document.getElementById('cadSenha').value;
+  if(cpf.length !== 11){ mensagemPortal('Informe um CPF com 11 números.', true); return; }
+  mensagemPortal('Criando seu acesso... aguarde.');
+  const { data, error } = await protecSupabase.auth.signUp({
+    email, password: senha,
+    options: { data: { nome_completo: nome, cpf, whatsapp } }
+  });
+  if(error){ mensagemPortal('Não foi possível concluir o cadastro: ' + error.message, true); return; }
+  if(data.session){
+    mensagemPortal('Cadastro realizado! Sua conta foi criada. Aguarde a liberação da matrícula pela PROTEC.');
+    await carregarPainelAluno();
+  } else {
+    mensagemPortal('Cadastro iniciado! Verifique seu e-mail para confirmar a conta. Depois volte e entre com seu e-mail e senha.');
+    mostrarLogin();
+  }
+});
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  mensagemPortal('Verificando seus dados...');
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginSenha').value;
+  const { error } = await protecSupabase.auth.signInWithPassword({ email, password });
+  if(error){ mensagemPortal('Não foi possível entrar: confira e-mail e senha. ' + error.message, true); return; }
+  await carregarPainelAluno();
+});
+
+document.getElementById('recuperarSenha').addEventListener('click', async () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  if(!email){ mensagemPortal('Digite seu e-mail no campo acima para receber o link de recuperação.', true); return; }
+  const { error } = await protecSupabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  mensagemPortal(error ? 'Não foi possível enviar o e-mail: ' + error.message : 'Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.');
+});
+
+async function carregarPainelAluno(){
+  loginForm.hidden = true; cadastroForm.hidden = true; painelAluno.hidden = false;
+  portalMensagem.hidden = true;
+  const { data: { user } } = await protecSupabase.auth.getUser();
+  document.getElementById('alunoIdentificacao').textContent = user?.email || '';
+  listaCursosAluno.innerHTML = '<p>Carregando suas matrículas...</p>';
+  const { data: matriculas, error } = await protecSupabase
+    .from('matriculas')
+    .select('id,status,cursos(nome,descricao,carga_horaria,valor)')
+    .order('data_matricula', { ascending: false });
+  if(error){
+    listaCursosAluno.innerHTML = '<p>Seu acesso foi realizado, mas não foi possível carregar as matrículas neste momento. Entre em contato com a Secretaria da PROTEC.</p>';
+    return;
+  }
+  if(!matriculas || matriculas.length === 0){
+    listaCursosAluno.innerHTML = '<p>Você ainda não possui matrículas disponíveis. Entre em contato com a Secretaria da PROTEC pelo WhatsApp (71) 98786-5527.</p>';
+    return;
+  }
+  listaCursosAluno.innerHTML = '';
+  matriculas.forEach(m => {
+    const item = document.createElement('div'); item.className = 'fic-item';
+    const nome = document.createElement('strong');
+    nome.textContent = m.cursos?.nome || 'Curso';
+    const status = document.createElement('small');
+    status.textContent = 'Situação da matrícula: ' + m.status;
+    item.append(nome,status); listaCursosAluno.appendChild(item);
+  });
+}
+document.getElementById('sairAluno').addEventListener('click', async () => {
+  await protecSupabase.auth.signOut();
+  painelAluno.hidden = true; mostrarLogin();
+  mensagemPortal('Você saiu da sua conta.');
+});
+
+protecSupabase.auth.getSession().then(({data}) => {
+  if(data.session) carregarPainelAluno();
+});
+console.log('PROTEC conectada ao Supabase!');
 </script>
 
 </body></html>
